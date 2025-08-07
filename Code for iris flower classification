@@ -1,0 +1,44 @@
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+iris = load_iris()
+X = iris.data
+y = iris.target
+feature_names = iris.feature_names
+species_names = iris.target_names
+df = pd.DataFrame(X, columns=feature_names)
+df['species'] = [species_names[i] for i in y]
+sns.pairplot(df, hue='species')
+plt.show()
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+logistic_regression = LogisticRegression()
+logistic_regression.fit(X_train, y_train)
+y_pred_logistic = logistic_regression.predict(X_test)
+print("Logistic Regression:")
+print(confusion_matrix(y_test, y_pred_logistic))
+print(classification_report(y_test, y_pred_logistic))
+print(f"Accuracy: {accuracy_score(y_test, y_pred_logistic):.2f}")
+decision_tree = DecisionTreeClassifier()
+decision_tree.fit(X_train, y_train)
+y_pred_tree = decision_tree.predict(X_test)
+print("\nDecision Tree:")
+print(confusion_matrix(y_test, y_pred_tree))
+print(classification_report(y_test, y_pred_tree))
+print(f"Accuracy: {accuracy_score(y_test, y_pred_tree):.2f}")
+knn = KNeighborsClassifier()
+knn.fit(X_train, y_train)
+y_pred_knn = knn.predict(X_test)
+print("\nKNN:")
+print(confusion_matrix(y_test, y_pred_knn))
+print(classification_report(y_test, y_pred_knn))
+print(f"Accuracy: {accuracy_score(y_test, y_pred_knn):.2f}")
